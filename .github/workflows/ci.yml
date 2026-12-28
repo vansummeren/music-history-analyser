@@ -91,7 +91,13 @@ jobs:
         with:
           context: ./backend
           push: false
+          load: true
           tags: music-history-analyser-backend:ci
+      # Without requirements-dev.txt, which would hide a missing runtime dependency.
+      - name: Check that the backend image can load the Celery broker
+        run: >-
+          docker run --rm music-history-analyser-backend:ci
+          python -c "from app.tasks.celery_app import celery_app; celery_app.connection().as_uri()"
       - name: Build frontend image
         uses: docker/build-push-action@v6
         with:
