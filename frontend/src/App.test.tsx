@@ -8,7 +8,7 @@ describe('App', () => {
     // With no access_token in localStorage the ProtectedRoute redirects to
     // /login, which renders LoginPage — this test confirms that flow.
     render(
-      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter>
         <App />
       </MemoryRouter>,
     )

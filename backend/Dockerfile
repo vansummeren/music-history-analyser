@@ -4,7 +4,8 @@ FROM python:3.12-slim AS base
 WORKDIR /app
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# upgrade: pick up security fixes newer than the base image
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     libxmlsec1-dev libxml2-dev pkg-config gcc \
     && rm -rf /var/lib/apt/lists/*
 
@@ -22,7 +23,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload
 
 # ── production image ─────────────────────────────────────────────────────────
 FROM deps AS production
-ARG APP_VERSION=1.0.6
+ARG APP_VERSION=1.0.7
 ARG BUILD_NUMBER=dev
 ARG BUILD_DATE=unknown
 ENV APP_VERSION=${APP_VERSION} \

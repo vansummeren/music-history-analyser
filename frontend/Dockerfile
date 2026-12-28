@@ -13,7 +13,9 @@ ENV BUILD_NUMBER=${BUILD_NUMBER} \
 RUN npm run build
 
 # ── production stage (nginx) ──────────────────────────────────────────────────
-FROM nginx:1.27-alpine AS production
+FROM nginx:1.30-alpine AS production
+# Pick up security fixes newer than the base image
+RUN apk upgrade --no-cache
 # Remove default nginx user and use an unprivileged one
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=build /app/dist /usr/share/nginx/html
